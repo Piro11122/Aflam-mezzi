@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Mezzi Cinema - Discover movies and free cinema.">
+  <title>Mezzi Cinema | Discover Movies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://image.tmdb.org">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="#home" class="logo">
+    <span class="logo-icon">M</span>
+    <span>MEZZI <b>CINEMA</b></span>
+  </a>
+
+  <nav>
+    <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+    <a href="#movies" data-ar="الأفلام" data-en="Movies">الأفلام</a>
+    <a href="#freeMovies" data-ar="أفلام مجانية" data-en="Free Movies">أفلام مجانية</a>
+    <a href="#about" data-ar="حول الموقع" data-en="About">حول الموقع</a>
+    <a class="special-link"
+       href="https://streamtunisie.com/v/3061505348613585380286981112351753634/"
+       target="_blank" rel="noopener noreferrer">صاحبك راجل</a>
+  </nav>
+
+  <button id="languageBtn" class="language-btn">EN</button>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="eyebrow">WELCOME TO MEZZI CINEMA</span>
+      <h1>
+        <span data-ar="اكتشف عالم" data-en="DISCOVER THE WORLD OF">اكتشف عالم</span>
+        <strong data-ar="الأفلام والسينما" data-en="MOVIES & CINEMA">الأفلام والسينما</strong>
+      </h1>
+      <p data-ar="اكتشف أفلامك المفضلة، وتعرّف على أماكن مشاهدتها."
+         data-en="Discover your favorite movies and find where to watch them.">
+        اكتشف أفلامك المفضلة، وتعرّف على أماكن مشاهدتها.
+      </p>
+      <a href="#movies" class="gold-btn"
+         data-ar="اكتشف الأفلام" data-en="EXPLORE MOVIES">اكتشف الأفلام</a>
+    </div>
+    <div class="hero-decoration">CINEMA</div>
+    <div class="hero-orb"></div>
+  </section>
+
+  <section class="movies-section" id="movies">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">OUR MOVIE LIBRARY</span>
+        <h2 data-ar="اكتشف الأفلام" data-en="EXPLORE MOVIES">اكتشف الأفلام</h2>
+      </div>
+      <span class="tmdb-label">TMDB + WATCHMODE</span>
+    </div>
+
+    <div class="search-area">
+      <input id="searchInput" type="search"
+        placeholder="ابحث عن فيلم..." autocomplete="off">
+      <button id="searchBtn" class="gold-btn"
+        data-ar="بحث" data-en="Search">بحث</button>
+    </div>
+
+    <div class="filters">
+      <button class="filter active" data-filter="all" data-ar="الكل" data-en="All">الكل</button>
+      <button class="filter" data-filter="free" data-ar="مجاني" data-en="Free">مجاني</button>
+      <button class="filter" data-filter="paid" data-ar="مدفوع" data-en="Paid">مدفوع</button>
+      <button class="filter" data-filter="unknown" data-ar="غير محدد" data-en="Unknown">غير محدد</button>
+    </div>
+
+    <div class="library-meta">
+      <span id="resultsCount"></span>
+      <span data-ar="التوفر حسب المنطقة" data-en="Availability varies by region">التوفر حسب المنطقة</span>
+    </div>
+
+    <div id="statusMessage" class="status-message">جاري تحميل الأفلام...</div>
+    <div id="moviesGrid" class="movies-grid"></div>
+
+    <button id="loadMoreBtn" class="load-more"
+      data-ar="عرض المزيد" data-en="Load More">عرض المزيد</button>
+  </section>
+
+  <section class="free-section" id="freeMovies">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">FREE CINEMA COLLECTION</span>
+        <h2 data-ar="أفلام مجانية" data-en="FREE MOVIES">أفلام مجانية</h2>
+      </div>
+      <span class="free-label">FREE COLLECTION</span>
+    </div>
+
+    <p class="free-description"
+       data-ar="اكتشف أفلامًا مجانية من مصادر قانونية ومفتوحة."
+       data-en="Discover free films from legal and open sources.">
+       اكتشف أفلامًا مجانية من مصادر قانونية ومفتوحة.
+    </p>
+
+    <div id="freeMoviesGrid" class="movies-grid"></div>
+  </section>
+
+  <section class="other-library">
+    <span class="eyebrow">OPEN MOVIE COLLECTIONS</span>
+    <h2 data-ar="مكتبات الأفلام المفتوحة" data-en="OPEN MOVIE LIBRARIES">مكتبات الأفلام المفتوحة</h2>
+    <p data-ar="اكتشف أرشيفات الأفلام والمواد المرئية المفتوحة. تحقق من ترخيص كل عمل قبل إعادة عرضه."
+       data-en="Explore open film archives. Check each item's license before reuse.">
+      اكتشف أرشيفات الأفلام والمواد المرئية المفتوحة.
+    </p>
+    <div class="library-links">
+      <a href="https://archive.org/details/movies" target="_blank" rel="noopener noreferrer">Internet Archive</a>
+      <a href="https://commons.wikimedia.org/wiki/Category:Films" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+      <a href="https://www.loc.gov/film-and-videos/" target="_blank" rel="noopener noreferrer">Library of Congress</a>
+    </div>
+  </section>
+
+  <section class="about-section" id="about">
+    <span class="eyebrow">ABOUT MEZZI CINEMA</span>
+    <h2 data-ar="السينما في مكان واحد" data-en="CINEMA IN ONE PLACE">السينما في مكان واحد</h2>
+    <p data-ar="Mezzi Cinema يساعدك على اكتشاف الأفلام ومعلوماتها ومصادر مشاهدتها. لا نستضيف ملفات الأفلام على موقعنا."
+       data-en="Mezzi Cinema helps you discover movies, their details, and viewing options. We do not host movie files.">
+      Mezzi Cinema يساعدك على اكتشاف الأفلام ومعلوماتها ومصادر مشاهدتها.
+    </p>
+    <p class="legal-note">This product uses TMDB and Watchmode data. It is not endorsed or certified by TMDB or Watchmode.</p>
+  </section>
+</main>
+
+<div class="movie-modal" id="movieModal" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-modal="true">
+    <button class="close-modal" id="closeModal" aria-label="Close">×</button>
+    <div class="modal-top">
+      <img id="modalPoster" src="" alt="">
+      <div class="modal-description">
+        <h2 id="modalTitle"></h2>
+        <p id="modalYear"></p>
+        <p id="modalRating"></p>
+        <p id="modalOverview"></p>
+      </div>
+    </div>
+    <div class="provider-area">
+      <h3 data-ar="أماكن المشاهدة" data-en="WHERE TO WATCH">أماكن المشاهدة</h3>
+      <div id="providerList"></div>
+    </div>
+    <a id="tmdbLink" class="source-link" target="_blank" rel="noopener noreferrer">TMDB movie details</a>
+  </div>
+</div>
+
+<footer>
+  <div class="logo">
+    <span class="logo-icon">M</span>
+    <span>MEZZI <b>CINEMA</b></span>
+  </div>
+  <p>© <span id="year"></span> Mezzi Cinema</p>
+  <p>Movies • Cinema • Entertainment</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
